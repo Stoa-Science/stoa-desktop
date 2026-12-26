@@ -71,3 +71,31 @@ export function sessionRequiresMfa(session: MfaSessionLike | null | undefined): 
 
 	return metadata?.provider === 'email';
 }
+
+/** Maximum number of TOTP authenticator factors allowed per account. */
+export const MAX_TOTP_FACTORS = 5;
+
+export interface TotpFactorLike {
+	friendly_name?: string | null;
+}
+
+export function nextTotpFriendlyName(existing: ReadonlyArray<TotpFactorLike>): string {
+	if (existing.length === 0) return 'Primary Authenticator';
+	const taken = new Set(
+		existing
+			.map((factor) => (factor.friendly_name ?? '').trim().toLowerCase())
+			.filter((name) => name.length > 0)
+	);
+	if (!taken.has('backup authenticator')) return 'Backup Authenticator';
+	for (let index = 2; index <= MAX_TOTP_FACTORS + 5; index += 1) {
+		const candidate = `Backup Authenticator ${index}`;
+		if (!taken.has(candidate.toLowerCase())) return candidate;
+	}
+	return 'Backup Authenticator';
+}
+
+export function buildDesktopAuthUrl(porchUrl: string, redirectUrl: string, state: string): string {
+	const base = porchUrl.replace(/\/+$/, '');
+	const params = new URLSearchParams({ redirect: redirectUrl, state });
+	return `${base}/auth/desktop?${params.toString()}`;
+}

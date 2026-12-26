@@ -1,7 +1,7 @@
 // apps/desktop/src/lib/mfa.test.ts
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { decodeJwtPayload, sessionRequiresMfa } from './mfa.ts';
+import { buildDesktopAuthUrl, decodeJwtPayload, MAX_TOTP_FACTORS, nextTotpFriendlyName, sessionRequiresMfa } from './mfa.ts';
 
 function fakeJwt(payload: Record<string, unknown>): string {
 	const b64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -56,4 +56,32 @@ describe('desktop mfa helpers', () => {
 		assert.equal(sessionRequiresMfa({ access_token: orcidToken }), false);
 		assert.equal(sessionRequiresMfa({ access_token: githubToken }), false);
 	});
+});
+
+it('nextTotpFriendlyName labels primary and numbered backups', () => {
+	assert.equal(nextTotpFriendlyName([]), 'Primary Authenticator');
+	assert.equal(
+		nextTotpFriendlyName([{ friendly_name: 'Primary Authenticator' }]),
+		'Backup Authenticator'
+	);
+	assert.equal(
+		nextTotpFriendlyName([
+			{ friendly_name: 'Primary Authenticator' },
+			{ friendly_name: 'Backup Authenticator' }
+		]),
+		'Backup Authenticator 2'
+	);
+	assert.equal(MAX_TOTP_FACTORS, 5);
+});
+
+it('buildDesktopAuthUrl constructs the browser-assisted desktop auth URL', () => {
+	const url = buildDesktopAuthUrl(
+		'https://staging.stoa.science/',
+		'http://127.0.0.1:43210/auth/callback',
+		'abcdef1234567890'
+	);
+	assert.equal(
+		url,
+		'https://staging.stoa.science/auth/desktop?redirect=http%3A%2F%2F127.0.0.1%3A43210%2Fauth%2Fcallback&state=abcdef1234567890'
+	);
 });
