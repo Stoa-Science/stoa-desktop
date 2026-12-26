@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { auth, type SignInProvider } from './auth.svelte.ts';
+	import { supabase } from './supabase.ts';
 	import {
 		cancelOAuthLoopback,
 		onOAuthCallback,
@@ -10,6 +11,7 @@
 	} from './workspace.ts';
 
 	let email = $state('');
+	let password = $state('');
 	let pasted = $state('');
 	let notice = $state('');
 	let error = $state('');
@@ -49,6 +51,27 @@
 	onDestroy(() => {
 		void stopWaiting();
 	});
+
+	async function signInPassword(event: SubmitEvent) {
+		event.preventDefault();
+		if (!supabase || waiting) return;
+		error = '';
+		notice = '';
+		try {
+			const { error: authError } = await supabase.auth.signInWithPassword({
+				email: email.trim(),
+				password
+			});
+			if (authError) {
+				error = 'Sign-in did not complete. Check your email and password and try again.';
+			}
+		} catch (caught) {
+			console.error(caught);
+			error = 'Sign-in did not complete. Try again.';
+		} finally {
+			password = '';
+		}
+	}
 
 	async function sendLink(event: SubmitEvent) {
 		event.preventDefault();
@@ -162,6 +185,20 @@
 	{:else if notice}
 		<p class="mt-4" role="status">{notice}</p>
 	{/if}
+	<form class="mt-6 flex flex-wrap items-end gap-3" onsubmit={signInPassword}>
+		<label class="flex flex-col gap-1">
+			<span class="font-semibold">Email address</span>
+			<input class="input input-bordered" type="email" required bind:value={email} />
+		</label>
+		<label class="flex flex-col gap-1">
+			<span class="font-semibold">Password</span>
+			<input class="input input-bordered" type="password" required bind:value={password} />
+		</label>
+		<button class="btn btn-neutral" type="submit" disabled={waiting}>Sign in with password</button>
+	</form>
+	<p class="mt-2 text-sm text-base-content/75">
+		Email accounts require two-factor authentication with an authenticator app.
+	</p>
 	<form class="mt-6 flex flex-wrap items-end gap-3" onsubmit={sendLink}>
 		<label class="flex flex-col gap-1">
 			<span class="font-semibold">Email address</span>

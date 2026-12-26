@@ -9,6 +9,8 @@
 	import { statusLabel } from '../lib/format.ts';
 	import { listOwnedProjects } from '../lib/revisions.ts';
 	import { openExternalUrl } from '../lib/workspace.ts';
+	import { sessionRequiresMfa } from '../lib/mfa.ts';
+	import MfaScreen from '../lib/MfaScreen.svelte';
 	import SignInScreen from '../lib/SignInScreen.svelte';
 	import WorkspaceScreen from '../lib/WorkspaceScreen.svelte';
 
@@ -51,9 +53,11 @@
 		}
 	}
 
+	const mfaRequired = $derived(sessionRequiresMfa(auth.session));
+
 	$effect(() => {
 		const session = auth.session;
-		if (!session) {
+		if (!session || sessionRequiresMfa(session)) {
 			loadSeq += 1;
 			projects = [];
 			selected = null;
@@ -90,6 +94,8 @@
 	<p role="status">Loading</p>
 {:else if !auth.session}
 	<SignInScreen />
+{:else if mfaRequired}
+	<MfaScreen />
 {:else if selected}
 	<WorkspaceScreen
 		project={selected}
