@@ -1,4 +1,4 @@
-# Defaults for this repository. Each app, crate, and package also carries its own .gitignore.
+# Defaults for this repository. Each app and crate also carries its own .gitignore.
 
 # Dependencies
 node_modules/
@@ -11,9 +11,6 @@ dist/
 build/
 .svelte-kit/
 .output/
-.vercel/
-.netlify/
-.wrangler/
 .vite/
 *.tsbuildinfo
 .eslintcache
@@ -42,22 +39,6 @@ credentials.json
 # Tauri updater and code-signing keys
 .tauri/
 **/src-tauri/.tauri/
-supabase/.env.local
-supabase/.temp/
-supabase/.branches/
-
-# Tests
-playwright-report/
-test-results/
-blob-report/
-playwright/.cache/
-report.json
-
-# Foundry
-contracts/out/
-contracts/cache/
-contracts/broadcast/
-contracts/lib/
 
 # Editors and OS
 .idea/

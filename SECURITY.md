@@ -13,18 +13,19 @@ We will acknowledge the report and work on a fix before any public disclosure.
 ## What to include
 
 - The version or commit you tested.
-- Whether the issue is in the web app, the desktop app, the database policies, an edge function, or the escrow contract.
-- The impact: data exposure, a broken access check, or a fund movement on a test network.
+- Whether the issue is in the desktop shell (`apps/desktop`), the local revision and LFS engine (`crates/stoa-vcs-engine`), the manuscript parser (`crates/stoa-parser`), or local OAuth loopback handling.
+- The impact: data exposure, command or permission bypass, path traversal, or credential leakage.
 
 ## Out of scope
 
+- Issues solely in the web app, shared packages, database policies, Edge Functions, or smart contracts. Report those on their respective `Stoa-Science` repositories.
 - Mainnet deployment. Stoa refuses mainnet chain ids and live Stripe keys. Do not send a mainnet key.
 - Missing rate limits or scanners against a local Supabase stack you started yourself.
 - Findings that require a stolen service role key. Treat that key as compromised and rotate it.
 
 ## Dependency exceptions
 
-`pnpm audit` ignores one advisory, `GHSA-fc5q-39xc-vjpf` (`picomatch` 4.0.7), through 2027-01-24. It is a dev and build-time package only. The reason, the review date, and how to remove the ignore are in `docs/audit-exceptions.md`. The CI audit job fails after that date if the ignore is still present.
+`pnpm audit` ignores one advisory, `GHSA-fc5q-39xc-vjpf` (`picomatch` 4.0.7), through 2027-01-24. It is a dev and build-time package only. The reason, the review date, and how to remove the ignore are in `docs/audit-exceptions.md` in `Stoa-Science/stoa-web`. The CI audit job fails after that date if the ignore is still present.
 
 ## Supported versions
 
