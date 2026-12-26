@@ -20,6 +20,7 @@
 	let selected = $state<Project | null>(null);
 	let error = $state('');
 	let refreshing = $state(false);
+	let showMfaManager = $state(false);
 	let loadSeq = 0;
 
 	onMount(() => {
@@ -57,6 +58,9 @@
 
 	$effect(() => {
 		const session = auth.session;
+		if (!session) {
+			showMfaManager = false;
+		}
 		if (!session || sessionRequiresMfa(session)) {
 			loadSeq += 1;
 			projects = [];
@@ -94,8 +98,12 @@
 	<p role="status">Loading</p>
 {:else if !auth.session}
 	<SignInScreen />
-{:else if mfaRequired}
-	<MfaScreen />
+{:else if mfaRequired || showMfaManager}
+	<MfaScreen
+		manageOnly={!mfaRequired && showMfaManager}
+		onenrolled={() => (showMfaManager = true)}
+		ondone={() => (showMfaManager = false)}
+	/>
 {:else if selected}
 	<WorkspaceScreen
 		project={selected}
@@ -119,6 +127,13 @@
 					}}
 				>
 					{refreshing ? 'Refreshing...' : 'Refresh'}
+				</button>
+				<button
+					class="btn btn-outline btn-sm"
+					type="button"
+					onclick={() => (showMfaManager = true)}
+				>
+					Two-factor
 				</button>
 				<button class="btn btn-outline btn-sm" type="button" onclick={() => void auth.signOut()}>
 					Sign out

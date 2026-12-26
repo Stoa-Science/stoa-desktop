@@ -33,6 +33,9 @@ export interface SyncReport {
 
 export interface OAuthCallbackPayload {
 	url: string;
+	accessToken?: string;
+	refreshToken?: string;
+	state?: string;
 }
 
 export interface SaveInput {
