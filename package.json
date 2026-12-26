@@ -14,6 +14,7 @@
 		"build": "turbo build",
 		"check": "turbo check",
 		"lint": "pnpm --filter @stoa/desktop lint",
+		"test:unit": "pnpm --filter @stoa/desktop test:unit",
 		"tauri": "pnpm --filter @stoa/desktop tauri"
 	},
 	"devDependencies": {

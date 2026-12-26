@@ -1,8 +1,5 @@
 // apps/desktop/src/lib/format.ts
-import { formatDatasetSize } from '@stoa/ui';
 import type { ProjectLicense, ProjectRevision, ProjectStatus } from '@stoa/types';
-
-export const sizeLabel = formatDatasetSize;
 
 export interface LicenseOption {
 	value: ProjectLicense;
