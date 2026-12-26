@@ -9,7 +9,8 @@ Fixes, tests, documentation, and features that help researchers publish, review,
 ## Setup
 
 - Node.js 22 or newer, and pnpm (the version in `package.json`). Do not use npm or yarn to install dependencies.
-- Rust stable, 1.84 or newer, with the `clippy` component.
+- Git read access to `Stoa-Science/stoa-shared` while that repository is private.
+- Rust stable, 1.84 or newer, with the `clippy` component and `sccache` on `PATH` (or `RUSTC_WRAPPER=""` when running Cargo locally without `sccache`).
 
 ```sh
 pnpm install
@@ -23,17 +24,19 @@ Leave secrets empty in git. Copy real values into untracked env files only.
 ```sh
 pnpm check
 pnpm lint
+pnpm test:unit
+pnpm audit --audit-level moderate
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-Escrow tests stay on a local chain or Base Sepolia. Do not deploy to mainnet, and do not put a mainnet key in the repo.
+Desktop publishing and OAuth flows stay in local or staging test mode. Do not point development configs at mainnet, and do not put secrets in the repo.
 
 ## Commits
 
 Use a conventional commit subject: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, or `chore:`.
 
-Keep pull requests focused. Do not commit `.env` files, service role keys, ORCID or OSF client secrets, Stripe keys, or deployer keys.
+Keep pull requests focused. Do not commit `.env` files, service role keys, ORCID or OSF client secrets, Stripe keys, Tauri updater or code-signing keys, or access tokens.
 
 ## Security
 

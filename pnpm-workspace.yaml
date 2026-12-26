@@ -26,7 +26,7 @@ minimumReleaseAgeExclude:
   - wrangler@4.164.0
 
 # GHSA-fc5q-39xc-vjpf (picomatch 4.0.7). Review by 2027-01-24.
-# See docs/audit-exceptions.md.
+# See docs/audit-exceptions.md in Stoa-Science/stoa-web.
 audit:
   ignore:
     - GHSA-fc5q-39xc-vjpf

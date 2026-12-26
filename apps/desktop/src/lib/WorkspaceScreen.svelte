@@ -6,7 +6,7 @@
 		PUBLIC_SUPABASE_ANON_KEY,
 		PUBLIC_SUPABASE_URL
 	} from '$app/env/public';
-	import { ManuscriptEditor, renderManuscript, StatusBadge } from '@stoa/ui';
+	import { formatDatasetSize, ManuscriptEditor, renderManuscript, StatusBadge } from '@stoa/ui';
 	import {
 		isProjectLicense,
 		type Project,
@@ -22,7 +22,6 @@
 		LICENSE_OPTIONS,
 		licenseLabel,
 		saveMessage,
-		sizeLabel,
 		statusLabel
 	} from './format.ts';
 	import {
@@ -107,7 +106,7 @@
 		manuscript = view.manuscript;
 		datasets = view.datasets.map((dataset) => ({
 			name: dataset.name,
-			sizeLabel: sizeLabel(dataset.sizeBytes)
+			sizeLabel: formatDatasetSize(dataset.sizeBytes)
 		}));
 	}
 
@@ -169,7 +168,7 @@
 			const dataset = await stageDataset(workspacePath, source);
 			datasets = [
 				...datasets.filter((item) => item.name !== dataset.name),
-				{ name: dataset.name, sizeLabel: sizeLabel(dataset.sizeBytes) }
+				{ name: dataset.name, sizeLabel: formatDatasetSize(dataset.sizeBytes) }
 			];
 		} catch (caught) {
 			console.error(caught);
