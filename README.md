@@ -13,8 +13,6 @@ The shared packages `@stoa/types` and `@stoa/ui` come from Stoa-Science/stoa-sha
 - On Linux: `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf`
 
 
-`@stoa/ui` depends on `@stoa/types` with `workspace:*`, which only resolves inside stoa-shared. So `pnpm-workspace.yaml` here overrides `@stoa/types` to the same git tag and sets `blockExoticSubdeps: false`, because pnpm otherwise rejects a git dependency that arrives as a subdependency. The override points only at Stoa-Science/stoa-shared, pinned to `v0.1.0`.
-
 ## First run
 
 ```sh

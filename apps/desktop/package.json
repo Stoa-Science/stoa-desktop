@@ -13,8 +13,8 @@
 		"tauri": "tauri"
 	},
 	"dependencies": {
-		"@stoa/types": "github:Stoa-Science/stoa-shared#v0.1.0&path:/packages/types",
-		"@stoa/ui": "github:Stoa-Science/stoa-shared#v0.1.0&path:/packages/ui",
+		"@stoa/types": "github:Stoa-Science/stoa-shared#v0.1.1&path:/packages/types",
+		"@stoa/ui": "github:Stoa-Science/stoa-shared#v0.1.1&path:/packages/ui",
 		"@supabase/supabase-js": "^2.119.0",
 		"@tauri-apps/api": "^2.9.0",
 		"@tauri-apps/plugin-dialog": "^2.4.0",
