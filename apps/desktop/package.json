@@ -1,0 +1,43 @@
+{
+	"name": "@stoa/desktop",
+	"version": "0.1.0",
+	"license": "AGPL-3.0-or-later",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev --host 127.0.0.1 --port 1420 --strictPort",
+		"build": "vite build && node ./scripts/remove-spa-404.mjs",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"lint": "eslint . --max-warnings 0",
+		"tauri": "tauri"
+	},
+	"dependencies": {
+		"@stoa/types": "github:Stoa-Science/stoa-shared#v0.1.0&path:/packages/types",
+		"@stoa/ui": "github:Stoa-Science/stoa-shared#v0.1.0&path:/packages/ui",
+		"@supabase/supabase-js": "^2.119.0",
+		"@tauri-apps/api": "^2.9.0",
+		"@tauri-apps/plugin-dialog": "^2.4.0",
+		"daisyui": "^5.8.1"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@sveltejs/adapter-static": "^4.0.0",
+		"@sveltejs/kit": "^3.0.0",
+		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"@tailwindcss/typography": "^0.5.19",
+		"@tailwindcss/vite": "^4.3.0",
+		"@tauri-apps/cli": "^2.9.0",
+		"@types/node": "^26",
+		"eslint": "^10.4.1",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.19.0",
+		"globals": "^17.6.0",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.6.0",
+		"tailwindcss": "^4.3.0",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.60.1",
+		"vite": "^8.3.0"
+	}
+}

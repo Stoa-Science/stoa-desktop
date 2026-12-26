@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schema.tauri.app/config/2",
+	"productName": "Stoa",
+	"version": "0.1.0",
+	"identifier": "science.stoa.desktop",
+	"build": {
+		"frontendDist": "../build",
+		"devUrl": "http://127.0.0.1:1420",
+		"beforeDevCommand": "pnpm run dev",
+		"beforeBuildCommand": "pnpm run build"
+	},
+	"app": {
+		"windows": [
+			{
+				"label": "main",
+				"title": "Stoa",
+				"width": 1280,
+				"height": 840,
+				"resizable": true
+			}
+		],
+		"security": {
+			"csp": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; connect-src 'self' http://127.0.0.1:* http://localhost:* https://*.supabase.co wss://*.supabase.co https://*.r2.cloudflarestorage.com https://*.backblazeb2.com; form-action 'self' https://*.supabase.co https://orcid.org https://github.com https://accounts.google.com https://login.microsoftonline.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+		}
+	},
+	"bundle": {
+		"active": false,
+		"icon": ["icons/icon.png"]
+	}
+}

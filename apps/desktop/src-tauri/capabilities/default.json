@@ -1,0 +1,22 @@
+{
+	"$schema": "../gen/schemas/desktop-schema.json",
+	"identifier": "default",
+	"description": "Stoa workspace commands for the main window.",
+	"windows": ["main"],
+	"permissions": [
+		"core:default",
+		"dialog:allow-open",
+		"allow-init-workspace",
+		"allow-save-snapshot",
+		"allow-publish-revision",
+		"allow-sync-lfs",
+		"allow-prepare-workspace",
+		"allow-open-workspace",
+		"allow-read-workspace",
+		"allow-stage-dataset",
+		"allow-watch-workspace",
+		"allow-publish-remote-artifacts",
+		"allow-oauth-loopback",
+		"allow-open-external-url"
+	]
+}

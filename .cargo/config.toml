@@ -1,0 +1,4 @@
+# .cargo/config.toml
+# Keep compilation inside this workspace and reuse sccache across crates.
+[build]
+rustc-wrapper = "sccache"

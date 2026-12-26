@@ -1,0 +1,22 @@
+{
+	"name": "stoa-desktop",
+	"private": true,
+	"version": "0.1.0",
+	"license": "AGPL-3.0-or-later",
+	"description": "Stoa desktop workspace: Tauri v2 client with the Rust revision engine.",
+	"type": "module",
+	"packageManager": "pnpm@12.30.1",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "pnpm --filter @stoa/desktop dev",
+		"build": "turbo build",
+		"check": "turbo check",
+		"lint": "pnpm --filter @stoa/desktop lint",
+		"tauri": "pnpm --filter @stoa/desktop tauri"
+	},
+	"devDependencies": {
+		"turbo": "^2.6.1"
+	}
+}

@@ -1,0 +1,28 @@
+# apps/desktop/src-tauri/Cargo.toml
+[package]
+name = "stoa-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Stoa desktop workspace. Researchers save drafts; Git stays inside the app."
+license = "AGPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "stoa_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+notify = "6.1"
+serde = { workspace = true }
+serde_json = { workspace = true }
+stoa-vcs-engine = { path = "../../../crates/stoa-vcs-engine" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

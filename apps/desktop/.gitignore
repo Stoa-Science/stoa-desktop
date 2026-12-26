@@ -1,0 +1,40 @@
+# Self-contained so this directory can become its own repository.
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+# Tauri updater and code-signing keys
+.tauri/
+src-tauri/.tauri/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies and caches
+node_modules/
+.turbo/
+*.tsbuildinfo
+
+# Frontend build
+/build/
+/dist/
+/.svelte-kit/
+
+# Tauri / Rust
+src-tauri/target/
+target/
+src-tauri/gen/schemas/
+src-tauri/icons/
+**/*.rs.bk

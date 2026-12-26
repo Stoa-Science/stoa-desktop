@@ -1,0 +1,25 @@
+# crates/stoa-vcs-engine/Cargo.toml
+[package]
+name = "stoa-vcs-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust Git and Git LFS engine for Stoa workspaces."
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+axum = { workspace = true }
+gix = { workspace = true }
+hex = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+
+[dev-dependencies]
+http-body-util = { workspace = true }
+tempfile = { workspace = true }
+tower = { workspace = true }

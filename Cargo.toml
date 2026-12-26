@@ -1,0 +1,25 @@
+# Cargo.toml
+[workspace]
+resolver = "3"
+members = [
+    "crates/stoa-vcs-engine",
+    "crates/stoa-parser",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.dependencies]
+axum = "0.8"
+gix = "0.90"
+hex = "0.4"
+pulldown-cmark = "0.13"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "stream"] }
+roxmltree = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

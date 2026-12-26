@@ -1,0 +1,13 @@
+# crates/stoa-parser/Cargo.toml
+[package]
+name = "stoa-parser"
+version = "0.1.0"
+edition = "2021"
+description = "Static parser for Markdown, Quarto, and JATS. Never executes research code."
+license = "AGPL-3.0-or-later"
+publish = false
+
+[dependencies]
+pulldown-cmark = { workspace = true }
+roxmltree = { workspace = true }
+thiserror = { workspace = true }

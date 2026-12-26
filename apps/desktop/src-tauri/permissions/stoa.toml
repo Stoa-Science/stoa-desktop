@@ -1,0 +1,60 @@
+# apps/desktop/src-tauri/permissions/stoa.toml
+[[permission]]
+identifier = "allow-init-workspace"
+description = "Create a local research workspace."
+commands.allow = ["init_workspace_cmd"]
+
+[[permission]]
+identifier = "allow-save-snapshot"
+description = "Save a draft revision."
+commands.allow = ["save_snapshot_cmd"]
+
+[[permission]]
+identifier = "allow-publish-revision"
+description = "Publish a revision."
+commands.allow = ["publish_revision_cmd"]
+
+[[permission]]
+identifier = "allow-sync-lfs"
+description = "Check that large files are stored."
+commands.allow = ["sync_lfs_objects_cmd"]
+
+[[permission]]
+identifier = "allow-prepare-workspace"
+description = "Create the local folder for a project."
+commands.allow = ["prepare_workspace_cmd"]
+
+[[permission]]
+identifier = "allow-open-workspace"
+description = "Open a chosen folder as the workspace."
+commands.allow = ["open_workspace_cmd"]
+
+[[permission]]
+identifier = "allow-read-workspace"
+description = "Read the manuscript and dataset list."
+commands.allow = ["read_workspace_cmd"]
+
+[[permission]]
+identifier = "allow-stage-dataset"
+description = "Copy a dataset into the workspace."
+commands.allow = ["stage_dataset_cmd"]
+
+[[permission]]
+identifier = "allow-watch-workspace"
+description = "Watch the workspace and store large files."
+commands.allow = ["watch_workspace_cmd"]
+
+[[permission]]
+identifier = "allow-publish-remote-artifacts"
+description = "Stream published manuscript and dataset files to remote storage."
+commands.allow = ["publish_remote_artifacts_cmd"]
+
+[[permission]]
+identifier = "allow-oauth-loopback"
+description = "Start or cancel the local loopback OAuth callback listener."
+commands.allow = ["start_oauth_loopback_cmd", "cancel_oauth_loopback_cmd"]
+
+[[permission]]
+identifier = "allow-open-external-url"
+description = "Open validated HTTPS or loopback HTTP Stoa links in the system browser."
+commands.allow = ["open_external_url_cmd"]
